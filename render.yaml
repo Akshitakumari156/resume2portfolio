@@ -1,0 +1,18 @@
+# One-click deployment on Render (https://render.com) — free plan.
+# The Express server serves both the API and the built React app on one URL.
+services:
+  - type: web
+    name: resume2portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PARSER_MODE
+        value: auto
+      # Optional: set your own key in the Render dashboard to enable AI parsing.
+      - key: ANTHROPIC_API_KEY
+        sync: false
