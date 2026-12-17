@@ -2,6 +2,10 @@
 
 > Upload a PDF resume → get a professional, responsive portfolio website. Automatically, with **zero manual data entry**.
 
+### 🌐 Live demo: **[resume2portfolio-cy2u.onrender.com](https://resume2portfolio-cy2u.onrender.com/)**
+
+> Hosted on Render's free plan: if the app has been idle, the first load can take ~30–50 s while the server wakes up. No resume handy? Click **"Try a sample resume"** on the page.
+
 Resume2Portfolio is a full-stack web application built for the **Work2Hire Full Stack Engineering technical assessment**. A user uploads their resume as a PDF; the backend extracts and structures the information (education, experience, skills, projects, certifications, achievements, contact details) and generates a polished, **static, self-contained portfolio website** that can be previewed in the app and downloaded as a single `index.html`.
 
 <p align="center">
@@ -82,9 +86,12 @@ Try it with the synthetic resumes in [`samples/`](samples/) (or click **"Try a s
 
 ### Deployment
 
+The app is **live at <https://resume2portfolio-cy2u.onrender.com/>** (Render, free plan, Singapore region). Health check: [`/api/health`](https://resume2portfolio-cy2u.onrender.com/api/health). Every push to `main` redeploys automatically.
+
+It runs as **one Node web service**: the Express server serves both the API and the built React app, so there are no CORS issues and only one URL. To deploy your own copy, click the button below (a [`render.yaml`](render.yaml) blueprint is included) or create a Render **Web Service** with these settings:
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Akshitakumari156/resume2portfolio)
 
-The app deploys as **one Node web service**: the Express server serves both the API and the built React app. A [`render.yaml`](render.yaml) blueprint is included, so on [Render](https://render.com) you just click the button above (or **New → Blueprint** and pick this repo). It uses:
 
 | Setting | Value |
 | --- | --- |
